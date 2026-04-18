@@ -1,0 +1,32 @@
+# Core data stack
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+
+# Time series and forecasting
+statsmodels==0.14.2
+pmdarima==2.0.4
+prophet==1.1.5
+
+# ML and baselines
+scikit-learn==1.5.1
+
+# Visualization
+matplotlib==3.9.1
+seaborn==0.13.2
+plotly==5.22.0
+
+# Dashboard
+streamlit==1.37.1
+
+# Notebooks and dev
+jupyter==1.0.0
+ipykernel==6.29.5
+
+# Testing and quality
+pytest==8.3.2
+
+# Utilities
+python-dotenv==1.0.1
+tqdm==4.66.4
+joblib==1.4.2

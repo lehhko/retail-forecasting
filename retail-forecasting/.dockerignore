@@ -1,0 +1,32 @@
+# Git
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# Data — will be mounted as volume
+data/interim/
+data/processed/
+
+# Models trained outside Docker
+# (kept empty on build, populated at runtime)
+
+# Notebooks and docs
+notebooks/
+reports/
+*.md
+!README.md
+
+# Dev files
+Makefile
+.dockerignore
+.editorconfig
+.env
+tests/
