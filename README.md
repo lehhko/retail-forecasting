@@ -116,7 +116,7 @@ The Streamlit dashboard exposes four sections:
 
 ## Author
 
-Alexey — Master's in Business Informatics, Plekhanov Russian University of Economics.
+Alexey Vinogradov, Osipov Matvey — BI06, Plekhanov Russian University of Economics.
 Course: *Business Analytics in Python Environment*.
 
 ## License
