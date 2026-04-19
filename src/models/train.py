@@ -34,7 +34,10 @@ from src.models.evaluate import (
     compute_metrics,
     make_walk_forward_folds,
 )
-from src.models.prophet_model import ProphetModel, german_holidays_frame
+# Prophet disabled due to environment-specific Stan-backend issues on
+# Windows (prebuilt prophet_model.bin fails with stack-buffer-overrun).
+# The wrapper in src/models/prophet_model.py is retained for future use.
+# from src.models.prophet_model import ProphetModel, german_holidays_frame
 from src.models.sarima_model import SARIMAXModel
 
 logging.basicConfig(
@@ -124,30 +127,30 @@ def evaluate_store(feat: pd.DataFrame, store: int) -> list[EvalResult]:
             log.warning("SARIMAX store=%d fold=%d: %s", store, fold.fold_id, e)
     results.append(res)
 
-    # ---------- 4. Prophet ----------
-    res = EvalResult(model_name="Prophet", store=store)
-    years = sorted({d.year for d in pd.to_datetime(dates)})
-    holidays = german_holidays_frame(years)
-    for fold in folds:
-        try:
-            model = ProphetModel(
-                holidays=holidays,
-                regressor_cols=EXOG_COLS,
-            )
-            model.fit(
-                y=y.iloc[fold.train_idx],
-                dates=dates.iloc[fold.train_idx],
-                exog=exog_all.iloc[fold.train_idx],
-            )
-            yhat = model.predict(
-                horizon=len(fold.test_idx),
-                future_dates=dates.iloc[fold.test_idx],
-                exog_future=exog_all.iloc[fold.test_idx],
-            )
-            res.fold_metrics.append(compute_metrics(y.iloc[fold.test_idx].to_numpy(), yhat))
-        except Exception as e:  # noqa: BLE001
-            log.warning("Prophet store=%d fold=%d: %s", store, fold.fold_id, e)
-    results.append(res)
+    # ---------- 4. Prophet (disabled — see note at top of file) ----------
+    # res = EvalResult(model_name="Prophet", store=store)
+    # years = sorted({d.year for d in pd.to_datetime(dates)})
+    # holidays = german_holidays_frame(years)
+    # for fold in folds:
+    #     try:
+    #         model = ProphetModel(
+    #             holidays=holidays,
+    #             regressor_cols=EXOG_COLS,
+    #         )
+    #         model.fit(
+    #             y=y.iloc[fold.train_idx],
+    #             dates=dates.iloc[fold.train_idx],
+    #             exog=exog_all.iloc[fold.train_idx],
+    #         )
+    #         yhat = model.predict(
+    #             horizon=len(fold.test_idx),
+    #             future_dates=dates.iloc[fold.test_idx],
+    #             exog_future=exog_all.iloc[fold.test_idx],
+    #         )
+    #         res.fold_metrics.append(compute_metrics(y.iloc[fold.test_idx].to_numpy(), yhat))
+    #     except Exception as e:  # noqa: BLE001
+    #         log.warning("Prophet store=%d fold=%d: %s", store, fold.fold_id, e)
+    # results.append(res)
 
     return results
 
