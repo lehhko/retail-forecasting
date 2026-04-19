@@ -1,0 +1,4 @@
+model,rmse,mae,mape
+SARIMAX,2758.31,2169.93,12.25
+AutoARIMA,3436.45,2737.71,16.03
+SeasonalNaive,4774.52,3901.95,23.01
